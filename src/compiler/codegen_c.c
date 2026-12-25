@@ -201,17 +201,17 @@ int fb_codegen_common_c(fb_output_t *out)
     size_t nsc_len;
     int ret;
 
-    nsc_len = strlen(out->nsc) - 1;
+    nsc_len = strlen(out->nsc);
     ret = 0;
     if (out->opts->cgen_common_reader) {
-        if (fb_open_output_file(out, out->nsc, nsc_len, "_common_reader.h")) {
+        if (fb_open_output_file(out, out->nsc, nsc_len, "common_reader.h")) {
             return -1;
         }
         ret = fb_gen_common_c_header(out);
         fb_close_output_file(out);
     }
     if (!ret && out->opts->cgen_common_builder) {
-        if (fb_open_output_file(out, out->nsc, nsc_len, "_common_builder.h")) {
+        if (fb_open_output_file(out, out->nsc, nsc_len, "common_builder.h")) {
             return -1;
         }
         fb_gen_common_c_builder_header(out);
